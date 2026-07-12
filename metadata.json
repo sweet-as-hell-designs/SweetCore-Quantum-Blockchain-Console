@@ -1,0 +1,6 @@
+{
+  "name": "SweetCore Quantum-Blockchain Console",
+  "description": "Advanced post-binary blockchain and quantum simulation dashboard supporting the OAGI loop, 10M UUID limit shattering, and the Falsifiable Ballot Oracle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
