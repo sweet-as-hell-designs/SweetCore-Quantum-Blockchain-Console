@@ -18,7 +18,8 @@ import {
   Radio, 
   Share2,
   Info,
-  Globe
+  Globe,
+  Network
 } from 'lucide-react';
 
 import { LogEntry } from './types';
@@ -29,9 +30,10 @@ import BallotOracleSandbox from './components/BallotOracleSandbox';
 import MajoranaUUIDSpeedDemon from './components/MajoranaUUIDSpeedDemon';
 import WhitepaperPresenter from './components/WhitepaperPresenter';
 import GoogleWorkspaceWorkspace from './components/GoogleWorkspaceWorkspace';
+import SubdomainTriangulator from './components/SubdomainTriangulator';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'whitepaper' | 'hud' | 'wallwalker' | 'vector' | 'ballot' | 'majorana' | 'workspace'>('whitepaper');
+  const [activeTab, setActiveTab] = useState<'whitepaper' | 'hud' | 'wallwalker' | 'vector' | 'ballot' | 'majorana' | 'workspace' | 'triangulation'>('whitepaper');
   const [systemCoherence, setSystemCoherence] = useState(0.60);
   const [quantumWeight, setQuantumWeight] = useState(0.90);
   const [entropySum, setEntropySum] = useState(0.1230);
@@ -174,6 +176,14 @@ export default function App() {
             <Globe className="w-4 h-4 text-[#8be9fd]" />
             <span>7. WORKSPACE SYNTHESIS</span>
           </button>
+
+          <button
+            onClick={() => setActiveTab('triangulation')}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-mono text-xs cursor-pointer transition-all ${activeTab === 'triangulation' ? 'bg-[#21262d] text-white border border-[#bf91f3]' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+          >
+            <Network className="w-4 h-4 text-[#bf91f3]" />
+            <span>8. SUBDOMAIN TRIANGULATOR</span>
+          </button>
         </section>
 
         {/* Coordinated Interactive Sub-Components */}
@@ -210,6 +220,11 @@ export default function App() {
           )}
           {activeTab === 'workspace' && (
             <GoogleWorkspaceWorkspace 
+              addLog={addLog} 
+            />
+          )}
+          {activeTab === 'triangulation' && (
+            <SubdomainTriangulator 
               addLog={addLog} 
             />
           )}
